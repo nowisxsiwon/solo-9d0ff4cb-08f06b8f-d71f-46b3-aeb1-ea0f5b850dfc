@@ -9,4 +9,12 @@ services:
       # 抓取线程通过真实 HTTP 回环访问同一个 Flask 进程的 /metrics
       SCRAPE_URL: http://127.0.0.1:5000/metrics
       SCRAPE_TIMEOUT: "10"
+      # 告警档案落盘目录，挂载命名数据卷，容器重启后档案仍在
+      DATA_DIR: /data
+    volumes:
+      - drill-data:/data
     restart: unless-stopped
+
+volumes:
+  drill-data:
+    name: alarm-clear-drill-data

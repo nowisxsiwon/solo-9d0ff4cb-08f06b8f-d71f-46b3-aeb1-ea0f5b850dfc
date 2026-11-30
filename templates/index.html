@@ -9,9 +9,15 @@
 <body>
 <header class="topbar">
   <h1>告警解除演练台 <span class="sub">服务换实例 · Prometheus 抓取模拟</span></h1>
+  <nav class="topnav">
+    <a href="/">实时演练</a>
+    <a href="/archives">告警档案</a>
+  </nav>
   <div class="addr">同一指标地址：<code>GET /metrics</code>（Prometheus 文本格式）→ 当前实例
     <strong id="hdr-instance">A</strong></div>
 </header>
+
+<div id="archive-banner" class="archive-banner" hidden></div>
 
 <main class="grid">
   <!-- 全局状态 -->
@@ -25,6 +31,8 @@
         <div>本轮结论：<strong id="verdict">待判断</strong>
           <span class="muted" id="rate-line"></span></div>
         <div class="muted" id="inflight-line">无在途抓取</div>
+        <div class="muted small">本次演练 run #<strong id="run-id">1</strong>
+          ｜活动告警档案：<strong id="active-dossier">无</strong></div>
       </div>
     </div>
     <p class="rule">规则：同一轮内相邻成功样本的增量错误率 = Δ失败 / Δ请求；&gt; 5% 告警，≤ 5% 解除。

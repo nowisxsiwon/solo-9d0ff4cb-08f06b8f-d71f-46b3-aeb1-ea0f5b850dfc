@@ -17,10 +17,26 @@ function verdictText(v) {
   return { alarm: "告警中", ok: "正常 / 已解除", pending: "待判断" }[v] || v;
 }
 
+function renderArchiveBanner(state) {
+  // 存档出错时与实时告警结果并列展示，不遮挡实时状态
+  const banner = $("archive-banner");
+  if (state.archive_error) {
+    banner.hidden = false;
+    banner.textContent = `⚠ 存档错误：${state.archive_error}（实时告警结果仍正常展示，档案可能未及时落盘）`;
+  } else {
+    banner.hidden = true;
+    banner.textContent = "";
+  }
+}
+
 function render(state) {
+  renderArchiveBanner(state);
   // 顶部与判定卡
   $("hdr-instance").textContent = state.active_instance;
   $("round-id").textContent = state.current_round_id;
+  $("run-id").textContent = state.current_run_id;
+  $("active-dossier").textContent =
+    state.active_dossier_id === null ? "无" : `#${state.active_dossier_id}（持续中）`;
   $("round-instance").textContent = state.round.instance;
   $("round-reason").textContent = `（${state.round.reason}，${state.round.started_at} 开始）`;
   $("verdict").textContent = verdictText(state.round.verdict);

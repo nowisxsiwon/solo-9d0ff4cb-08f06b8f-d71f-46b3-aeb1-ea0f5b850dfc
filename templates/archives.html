@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>告警档案 · 告警解除演练台</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="topbar">
+  <h1>告警档案 <span class="sub">值班交接查证 · 数据卷持久化</span></h1>
+  <nav class="topnav">
+    <a href="/">实时演练</a>
+    <a href="/archives">告警档案</a>
+  </nav>
+  <div class="addr">档案数据目录：<code id="data-dir">—</code>
+    ｜当前演练 run #<strong id="run-id">—</strong></div>
+</header>
+
+<div id="archive-banner" class="archive-banner" hidden></div>
+
+<main class="grid">
+  <section class="card span2">
+    <h2>档案列表 <span class="muted small">（新告警建档；换实例后告警持续沿用原档案；
+      解除/重置/重启结束档案，每份只结束一次）</span></h2>
+    <div id="dossier-list"></div>
+  </section>
+</main>
+
+<script src="/static/archives.js"></script>
+</body>
+</html>
